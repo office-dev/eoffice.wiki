@@ -1,5 +1,5 @@
-Penambahan Module Baru
-====
+# Penambahan Module Baru
+
 1. Bikin direktori baru di dalam direktori src. Misalnya untuk modul ```Foo```:
 ```sh
 $ mkdir src/Foo
@@ -33,8 +33,7 @@ return [
 ]
 ```
 
-Penambahan Model Baru
-====
+# Penambahan Model Baru
 
 1. Buat unit tests untuk model baru tersebut. Misalnya saja untuk model baru di dalam Module ```Foo```, dengan nama model ```Bar```:
 ```php
@@ -71,4 +70,23 @@ class BarTest extends TestCase
     }
 }
 ```
+
 ***Jangan lupa*** untuk menambahkan fungsi ```getResourceClassName``` dengan mereturn nama kelas model yang sedang di tes.
+
+2. Buat class baru di dalam direktori model:
+```php
+// file: src/Foo/Model/Bar.php
+
+namespace EOffice\Foo\Model;
+
+class Bar
+{
+    protected string $id;
+    protected string $nomor;
+    protected ?\DateTimeInterface $tanggalMasuk = null;
+    protected ?\DateTimeInterface $tanggalSurat = null;
+    protected string $perihal = null;
+}
+
+```
+Jika anda menggunakan **phpstorm** gunakan fasilitas **Getters and Setters** dengan menekan tombol ```alt``` + ```insert```
