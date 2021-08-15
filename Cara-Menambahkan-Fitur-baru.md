@@ -37,7 +37,7 @@ return [
 
 1. Buat unit tests untuk model baru tersebut. Misalnya saja untuk model baru di dalam Module ```Foo```, dengan nama model ```Bar```:
 ```php
-// file: tests/unit/Foo/Model/Bar.php
+// file: tests/unit/Foo/Model/BarTest.php
 
 namespace Tests\EOffice\Foo\Model;
 
@@ -90,3 +90,29 @@ class Bar
 
 ```
 Jika anda menggunakan **phpstorm** gunakan fasilitas **Getters and Setters** dengan menekan tombol ```alt``` + ```insert```
+
+
+3. Pastikan Unit Tests untuk model anda berhasil:
+```php
+$ php ./vendor/bin/phpunit tests/unit/Foo/Model/BarTest.php
+```
+
+4. Agar dapat dikenali oleh ```doctrine```, konfigurasikan model anda dengan format xml:
+```xml
+<!-- file: src/Foo/Resources/doctrine/Bar.orm.xml -->
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                  http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+
+    <entity name="EOffice\Foo\Model\Bar">
+        <id name="id">
+            <generator strategy="UUID"/>
+        </id>
+        <field name="nomor"/>
+        <field name="tanggalMasuk" type="datetime"/>
+        <!-- dst -->
+    </entity>
+</doctrine-mapping>
+```
