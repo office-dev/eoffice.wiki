@@ -97,7 +97,7 @@ Jika anda menggunakan **phpstorm** gunakan fasilitas **Getters and Setters** den
 $ php ./vendor/bin/phpunit tests/unit/Foo/Model/BarTest.php
 ```
 
-4. Agar dapat dikenali oleh ```doctrine```, konfigurasikan model anda dengan format xml:
+4. Petakan model anda dengan format xml:
 ```xml
 <!-- file: src/Foo/Resources/doctrine/Bar.orm.xml -->
 <?xml version="1.0" encoding="UTF-8"?>
@@ -115,4 +115,40 @@ $ php ./vendor/bin/phpunit tests/unit/Foo/Model/BarTest.php
         <!-- dst -->
     </entity>
 </doctrine-mapping>
+```
+
+5. Petakan model anda ke dalam format ```api-platform```:
+```xml
+<!-- file: src/Foo/Resources/api/Bar.xml -->
+<?xml version="1.0" encoding="UTF-8" ?>
+<resources xmlns="https://api-platform.com/schema/metadata"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="https://api-platform.com/schema/metadata
+        https://api-platform.com/schema/metadata/metadata-2.0.xsd">
+    <resource
+        class="EOffice\Foo\Model\Bar"
+        shortName="Bar"
+        description="api untuk resource bar "
+    />
+```
+
+4. Tambahkan konfigurasi doctrine, agar model di autoload oleh doctrine:
+```yaml
+# file: src/Foo/Resources/packages/doctrine.yaml
+doctrine:
+    orm:
+        mappings:
+            EOffice\Foo\Model:
+                type: xml
+                is_bundle: false
+                dir: "%eoffice.foo.module_dir%/Resources/doctrine"
+                prefix: EOffice\Foo\Model
+```
+
+4. Tambahkan konfigurasi ```api-platform```:
+```yaml
+# file: src/Foo/Resources/packages/api_platform.yaml
+api_platform:
+    mapping:
+        paths: ['%eoffice.foo.module_dir%/Resources/api']
 ```
