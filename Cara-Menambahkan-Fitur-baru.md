@@ -11,7 +11,7 @@ $ mkdir src/Foo
 namespace EOffice\Foo;
 
 use EOffice\Contracts\Support\ModuleInterface;
-use EOffice\Core\ModuleTrait;
+use EOffice\Core\Application\ModuleTrait;
 
 // Modul harus menggunakan interface ModulE Interface
 class FooModule implements ModuleInterface
@@ -25,30 +25,50 @@ class FooModule implements ModuleInterface
 3. Daftarkan module baru tersebut ke dalam file ```config/modules.php```:
 ```php
 return [
-    EOffice\Resource\ResourceModule,
-    ...
+    EOffice\User\UserModule::class,
+    EOffice\Passport\PassportModule::class,
+    EOffice\Resource\ResourceModule::class,
+    EOffice\Organization\OrganizationModule::class,
     EOffice\Foo\FooModule::class,
 ]
 ```
 
-Penambahan model baru
+Penambahan Model Baru
 ====
 
-1. Buat unit tests untuk model baru tersebut:
+1. Buat unit tests untuk model baru tersebut. Misalnya saja untuk model baru di dalam Module ```Foo```, dengan nama model ```Bar```:
 ```php
 // file: tests/unit/Foo/Model/Bar.php
 
 namespace Tests\EOffice\Foo\Model;
 
+use EOffice\Foo\Model\Bar;
 use EOffice\Testing\TestCase;
+use EOffice\Testing\Concerns\InteractsWithResourceProperties;
 
-
-class Bar extends TestCase
+/**
+ * @covers \EOffice\User\Model\User
+ */
+class BarTest extends TestCase
 {
+    // gunakan InteractsWithResourceProperties untuk memudahkan pengetesan properti
     use InteractsWithResourceProperties;
 
-    public function getTestProperties()
+    public function getPropertiesToTests(): array
     {
+         return [
+             // test property nomor
+             ['nomor', 'contoh-nomor],
+             ['tanggalMasuk', new \DateTimeImmutable()],
+             ['tanggalSurat', new \DateTimeImmutable()],
+             ['perihal', 'contoh perihal']
+         ]
+    }
+
+    protected function getResourceClassName(): string
+    {
+        return Bar::class;
     }
 }
 ```
+***Jangan lupa*** untuk menambahkan fungsi ```getResourceClassName``` dengan mereturn nama kelas model yang sedang di tes.
