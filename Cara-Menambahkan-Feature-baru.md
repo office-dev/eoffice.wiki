@@ -19,3 +19,11 @@ class FooModule implements ModuleInterface
 }
 
 ```
+
+3. Daftarkan module baru tersebut ke dalam file ```config/modules.php```:
+```php
+return [
+    EOffice\Resource\ResourceModule,
+    ...
+    EOffice\Foo\FooModule::class,
+]
