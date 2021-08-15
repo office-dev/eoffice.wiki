@@ -29,7 +29,7 @@ return [
     ...
     EOffice\Foo\FooModule::class,
 ]
-
+```
 
 Penambahan model baru
 ====
