@@ -29,3 +29,26 @@ return [
     ...
     EOffice\Foo\FooModule::class,
 ]
+
+
+Penambahan model baru
+====
+
+1. Buat unit tests untuk model baru tersebut:
+```php
+// file: tests/unit/Foo/Model/Bar.php
+
+namespace Tests\EOffice\Foo\Model;
+
+use EOffice\Testing\TestCase;
+
+
+class Bar extends TestCase
+{
+    use InteractsWithResourceProperties;
+
+    public function getTestProperties()
+    {
+    }
+}
+```
